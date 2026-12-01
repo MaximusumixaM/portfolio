@@ -94,8 +94,10 @@ function toGlobeCity({
   focus,
   countryCode,
   regionCode,
+  theme,
 }: Chapter): GlobeCity {
   return {
+    place: theme,
     lat: place.lat,
     lng: place.lng,
     focus: focus ?? { lat: place.lat, lng: place.lng },

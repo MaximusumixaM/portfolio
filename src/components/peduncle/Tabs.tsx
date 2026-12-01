@@ -4,8 +4,9 @@ import { useEffect, useRef } from "react";
 import { cn } from "@/components/lib/utils";
 
 // Radix tabs (roles, arrow-key movement between tabs, the active tab in the tab order) styled as a
-// row of words: the current one semibold and in full colour, the rest a weight lighter and
-// receding: an underline slides along to the selection, and a grey one follows the pointer.
+// row of words in the page's tone (neutral, or the current theme's colour): the current one
+// semibold and at full strength, the rest a weight lighter and receding (full on hover). An
+// underline slides along to the selection, and a lighter one follows the pointer.
 
 export const Tabs = TabsPrimitive.Root;
 
@@ -98,12 +99,12 @@ export function TabsList({ className, children, ...props }: TabsListProps) {
       <span
         ref={hoverLineRef}
         aria-hidden="true"
-        className={cn(line, "bg-border-strong")}
+        className={cn(line, "bg-border-tone")}
       />
       <span
         ref={selectedLineRef}
         aria-hidden="true"
-        className={cn(line, "bg-foreground-default")}
+        className={cn(line, "bg-foreground-tone")}
       />
     </TabsPrimitive.List>
   );
@@ -121,7 +122,7 @@ export function TabsTrigger({
   return (
     <TabsPrimitive.Trigger
       className={cn(
-        "shrink-0 cursor-pointer border-b border-transparent py-xs font-display text-xl font-medium tracking-wide whitespace-nowrap text-foreground-tertiary transition-colors hover:text-foreground-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-focus data-[state=active]:font-semibold data-[state=active]:text-foreground-default",
+        "shrink-0 cursor-pointer border-b border-transparent py-xs font-display text-xl font-medium tracking-wide whitespace-nowrap text-foreground-tone opacity-70 transition-[color,opacity] hover:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-focus data-[state=active]:font-semibold data-[state=active]:opacity-100",
         className,
       )}
       {...props}

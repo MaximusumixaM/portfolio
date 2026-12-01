@@ -29,6 +29,7 @@ import {
   drawOutlines,
   type PolygonOutline,
 } from "./outlineReveal";
+import { usePlaceColors, type Place } from "./usePlaceColors";
 
 import {
   getAboutSlide,
@@ -101,10 +102,12 @@ export interface GlobeCity {
   lng: number;
   /** Where the globe centres while it faces this city (often the city itself). */
   focus: { lat: number; lng: number };
-  /** ISO_A3 of its country, whose provinces draw in and fill shades lightly in About. */
+  /** ISO_A3 of its country, whose provinces draw in and fill takes its place's faint tint in About. */
   countryCode: string;
-  /** ISO 3166-2 of its own province, which shades in more strongly. */
+  /** ISO 3166-2 of its own province, which fills in its place's colour. */
   regionCode: string;
+  /** The place it is, whose colours its marks take. */
+  place: Place;
 }
 
 interface Facing {
@@ -181,6 +184,12 @@ export function GlobeStage({ cities, onAnchorMove }: GlobeStageProps) {
   );
   // The sphere tints up out of the page rather than popping in as a filled disc.
   const pageColor = useThemeColor("--color-background-default", "#ffffff");
+
+  // Each place's colours for its marks (province and pin in its colour, the rest of its country in
+  // its faint tint), and the pin's colour as the shown place changes.
+  const places = useMemo(() => cities.map(({ place }) => place), [cities]);
+  const placeColors = usePlaceColors(places);
+  const pinColor = useMemo(() => new THREE.Color(), []);
 
   // A flat surface material, so the sphere reads as a silhouette the outlines sit on.
   const surfaceMaterial = useMemo(() => new THREE.MeshBasicMaterial(), []);
@@ -441,8 +450,8 @@ export function GlobeStage({ cities, onAnchorMove }: GlobeStageProps) {
     }
     drawOutlines(outlines.current, phase(progress, PHASES.countries));
 
-    // In About, the shown place grows out of the globe: its country's provinces draw from it, the
-    // country (lightly) and its own province (more so) shade in.
+    // In About, the shown place grows out of the globe in its colours: its country's provinces draw
+    // from it, the country takes its faint tint and its own province its colour, and the pin too.
     const city = cities[getShownChapter()] ?? cities[0];
     const marks = cityMarks(getAboutMarks());
     for (const [country, provinces] of provinceOutlines.current) {
@@ -451,14 +460,17 @@ export function GlobeStage({ cities, onAnchorMove }: GlobeStageProps) {
         country === city.countryCode ? marks.provinces : 0,
       );
     }
+    const cityColors = placeColors.get(city.place);
+    const markColor = cityColors?.main ?? strokeColor;
     shadeCountry(
       countryFills.current,
       city.countryCode,
       marks.shade,
       surfaceColor,
-      strokeColor,
+      cityColors?.faint ?? surfaceColor,
     );
-    shadeRegion(regionFills.current, city.regionCode, marks.shade, strokeColor);
+    shadeRegion(regionFills.current, city.regionCode, marks.shade, markColor);
+    pinColor.copy(markColor);
 
     // Opening About, or picking a place, turns it to face you: whatever the sweep and the
     // visitor's hovering and dragging had added unwinds (the shortest way round).
@@ -556,7 +568,7 @@ export function GlobeStage({ cities, onAnchorMove }: GlobeStageProps) {
               >
                 <primitive object={globe} />
                 <Graticule radius={globeRadius} />
-                <CityPin ref={pinRef} color={strokeColor} />
+                <CityPin ref={pinRef} color={pinColor} />
               </group>
             </group>
           </group>

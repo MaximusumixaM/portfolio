@@ -8,6 +8,8 @@ export interface FlexUniforms {
   uNoiseScale: { value: number };
   /** 0 = full living hero material, 1 = flat settled logo (see heroTransition). */
   uFlatten: { value: number };
+  /** The settled logo's colour (its own red, or the page's theme colour), in linear space. */
+  uFlatColor: { value: THREE.Color };
   /** Where the cursor sits over this letter, in the letter's own (geometry) space. */
   uPointer: { value: THREE.Vector2 };
   /** 0–1: how much the cursor's touch distorts the surface round it. */
@@ -29,8 +31,8 @@ const GRADIENT_A = "vec3(0.60, 0.075, 0.14)";
 const GRADIENT_B = "vec3(0.30, 0.060, 0.10)";
 const GRADIENT_C = "vec3(1.0, 1.0, 1.0)";
 const GRADIENT_D = "vec3(0.00, 0.06, 0.10)";
-// Settled-logo color at full flatten — warm flag red (green just above blue avoids a pink lean).
-const FLAT_COLOR = "vec3(0.66, 0.026, 0.014)";
+/** Settled-logo colour at full flatten — warm flag red (green just above blue avoids a pink lean). */
+export const WORDMARK_RED = new THREE.Color().setRGB(0.66, 0.026, 0.014);
 
 /** Ashima 3D simplex noise (webgl-noise), returns roughly [-1, 1]. */
 const SIMPLEX_3D = /* glsl */ `
@@ -119,6 +121,7 @@ const FRAGMENT_DECLARATIONS = /* glsl */ `
 uniform float uTime;
 uniform float uSeed;
 uniform float uFlatten;
+uniform vec3 uFlatColor;
 varying float vFlexNoise;
 varying vec3 vFlexObjPos;
 vec3 flexPalette(float t){
@@ -132,7 +135,7 @@ float flexT = fract(
   + uTime * 0.045 + uSeed * 0.13 + vFlexNoise * 0.35
 );
 // Collapses to a single flat color as it settles, so the nav logo isn't a shifting gradient.
-diffuseColor.rgb = mix(flexPalette(flexT), ${FLAT_COLOR}, uFlatten);
+diffuseColor.rgb = mix(flexPalette(flexT), uFlatColor, uFlatten);
 `;
 
 export function createFlexMaterial(seed: number): FlexMaterial {
@@ -142,6 +145,7 @@ export function createFlexMaterial(seed: number): FlexMaterial {
     uAmplitude: { value: 0.055 },
     uNoiseScale: { value: 0.95 },
     uFlatten: { value: 0 },
+    uFlatColor: { value: WORDMARK_RED.clone() },
     uPointer: { value: new THREE.Vector2(1e3, 1e3) },
     uPointerStrength: { value: 0 },
   };

@@ -2,7 +2,11 @@ import { useFrame, useThree } from "@react-three/fiber";
 import { useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 
-import { createFlexMaterial, type FlexMaterial } from "./flexMaterial";
+import {
+  WORDMARK_RED,
+  createFlexMaterial,
+  type FlexMaterial,
+} from "./flexMaterial";
 import { markHeroSceneReady } from "./heroSceneReady";
 import {
   NAV_LOGO_CENTER_Y_PX,
@@ -21,6 +25,11 @@ import {
 import { usePointerRef } from "./usePointerRef";
 import { isWordmarkHovered } from "./wordmarkControl";
 
+import {
+  PLACES,
+  isPlace,
+  usePlaceColors,
+} from "@/components/app/portfolio-globe/usePlaceColors";
 import {
   easeSettle,
   getSectionProgress,
@@ -50,6 +59,8 @@ const FACE_FILL = 0.82;
 const TILT_MAX = 0.55;
 /** How quickly the cursor's touch on the letters follows it (a little lag reads as give). */
 const TOUCH_FOLLOW_DAMPING = 12;
+/** How quickly the settled wordmark takes a new theme colour (~0.2s, with the page's). */
+const THEME_FOLLOW_DAMPING = 14;
 /** How quickly the touch comes on as the cursor arrives, and eases off as it leaves. */
 const TOUCH_STRENGTH_DAMPING = 6;
 /** Clearance between the globe's surface and the letters floating in front of it. */
@@ -81,6 +92,7 @@ export function HeroStage() {
     [],
   );
   const touchStrength = useRef(0);
+  const placeColors = usePlaceColors(PLACES);
 
   const prefersReducedMotion = usePrefersReducedMotion();
   const reducedMotionRef = useRef(prefersReducedMotion);
@@ -154,10 +166,19 @@ export function HeroStage() {
     touch.raycaster.setFromCamera(touch.cursor, state.camera);
     const touchFollow = 1 - Math.exp(-TOUCH_FOLLOW_DAMPING * delta);
 
+    // Settled, the wordmark takes the page's theme colour (a place's, in About's story), else its red.
+    const place = document.documentElement.dataset.place;
+    const themeColor =
+      place !== undefined && isPlace(place)
+        ? (placeColors.get(place)?.main ?? WORDMARK_RED)
+        : WORDMARK_RED;
+    const themeFollow = 1 - Math.exp(-THEME_FOLLOW_DAMPING * delta);
+
     for (const item of items) {
       const uniforms = item.material.userData.flexUniforms;
       uniforms.uTime.value = time;
       uniforms.uFlatten.value = settle;
+      uniforms.uFlatColor.value.lerp(themeColor, themeFollow);
       // Clearcoat stops short of 0 — hitting 0 toggles USE_CLEARCOAT and recompiles.
       item.material.clearcoat = THREE.MathUtils.lerp(1.0, 0.15, settle);
       item.material.roughness = THREE.MathUtils.lerp(0.32, 0.62, settle);

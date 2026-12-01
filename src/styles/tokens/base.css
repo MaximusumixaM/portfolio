@@ -1,18 +1,35 @@
 /* Raw, theme-unaware color values — go through semantic.css, not this file, from components. */
 
 :root {
-  /* neutral */
-  --neutral-50: #ffffff;
-  --neutral-100: #f5f5f5;
-  --neutral-200: #e5e5e5;
-  --neutral-300: #cccccc;
-  --neutral-400: #999999;
-  --neutral-500: #666666;
-  --neutral-600: #4d4d4d;
-  --neutral-700: #333333;
-  --neutral-800: #1a1a1a;
-  --neutral-900: #0d0d0d;
-  --neutral-950: #000000;
+  /* mauve — the greys (Radix Colors' mauve and mauveDark, values copied in). Each step has the
+     same job in both scales, so semantic tokens name a step and dark mode swaps the scale.
+     1 page · 2 subtle bg · 3 component bg · 4 hover · 5 active · 6 subtle border · 7 border ·
+     8 strong border · 9 solid · 10 solid hover · 11 muted text · 12 text */
+  --mauve-1: #fdfcfd;
+  --mauve-2: #faf9fb;
+  --mauve-3: #f2eff3;
+  --mauve-4: #eae7ec;
+  --mauve-5: #e3dfe6;
+  --mauve-6: #dbd8e0;
+  --mauve-7: #d0cdd7;
+  --mauve-8: #bcbac7;
+  --mauve-9: #8e8c99;
+  --mauve-10: #84828e;
+  --mauve-11: #65636d;
+  --mauve-12: #211f26;
+
+  --mauve-dark-1: #121113;
+  --mauve-dark-2: #1a191b;
+  --mauve-dark-3: #232225;
+  --mauve-dark-4: #2b292d;
+  --mauve-dark-5: #323035;
+  --mauve-dark-6: #3c393f;
+  --mauve-dark-7: #49474e;
+  --mauve-dark-8: #625f69;
+  --mauve-dark-9: #6f6d78;
+  --mauve-dark-10: #7c7a85;
+  --mauve-dark-11: #b5b2bc;
+  --mauve-dark-12: #eeeef0;
 
   /* accent — standard blue for now */
   --blue-50: #eff6ff;
@@ -30,4 +47,28 @@
   /* crimson — the brand's: a deep, wine-dark red in the MAX wordmark's family */
   --crimson-400: #d1577a;
   --crimson-700: #8e1838;
+
+  /* Places (About). Each has a text colour for light mode and a lifted one for dark; their faint
+     and border tints are mixed from these in semantic.css. */
+
+  /* Canada: the federal identity's "FIP red" (#eb2d37), deepened for text; kept scarlet, apart
+     from the brand crimson. */
+  --canada-red: #c42b2b;
+  --canada-red-lifted: #ff7a6e;
+
+  /* Sweden: Brand Sweden's blue, and the flag's golden yellow (lifted, for dark). In light mode a
+     deep gold is in use (its tints hand-picked, as mixing gave a beige); the blue is the fallback. */
+  --sweden-blue: #005293;
+  --sweden-gold: #8a6200;
+  --sweden-gold-faint: #fdf3cf;
+  --sweden-gold-border: #f3dc85;
+  --sweden-yellow: #fecc02;
+
+  /* Germany: the federal government's "Petrol" (Pantone 315). */
+  --germany-petrol: #007194;
+  --germany-petrol-lifted: #5fb3cc;
+
+  /* Boston: a deep, slightly earthy green (Celtics, the Green Monster, the Common). */
+  --boston-green: #2e673b;
+  --boston-green-lifted: #78be8a;
 }

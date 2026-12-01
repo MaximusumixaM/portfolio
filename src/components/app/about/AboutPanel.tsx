@@ -81,6 +81,22 @@ export function AboutPanel({
   const section = isMounted ? storeSection : initialSection;
   const isOnStory = section === "story";
 
+  // The page takes the picked place's colours as its tone while the story is open (straight away,
+  // as it's picked), and goes back to neutral for the other sections and once About closes.
+  const tonePlace =
+    isOpen && isOnStory ? chapters[activeChapter]?.theme : undefined;
+  useEffect(() => {
+    const root = document.documentElement;
+    if (tonePlace === undefined) delete root.dataset.place;
+    else root.dataset.place = tonePlace;
+  }, [tonePlace]);
+  useEffect(
+    () => () => {
+      delete document.documentElement.dataset.place;
+    },
+    [],
+  );
+
   useEffect(() => {
     setIsMounted(true);
   }, []);
@@ -110,7 +126,8 @@ export function AboutPanel({
       ref={panelRef}
       data-about-layer=""
       inert={!isOpen}
-      className="fixed inset-0 z-10 overflow-hidden bg-background-default"
+      // The page's tone surface: the usual page colour, washed faintly in a place's colour on the story.
+      className="fixed inset-0 z-10 overflow-hidden bg-background-tone-surface"
       style={
         startsOpen
           ? { visibility: "visible" }
@@ -156,7 +173,7 @@ export function AboutPanel({
           {/* Across the top, above every slide, just under the header. Frosted from the top of the
               screen down past the tabs (the header's strip, extended), so slides scrolling under
               the header and the tabs blur out of their way. */}
-          <div className="absolute inset-x-0 top-0 z-20 flex bg-background-default/70 px-m pb-s pt-xl backdrop-blur-large backdrop-saturate-150 md:justify-center md:px-l">
+          <div className="absolute inset-x-0 top-0 z-20 flex bg-background-tone-surface/70 px-m pb-s pt-xl backdrop-blur-large backdrop-saturate-150 md:justify-center md:px-l">
             <TabsList aria-label="About" className="max-w-full">
               {ABOUT_SECTIONS.map((id) => (
                 <TabsTrigger key={id} value={id}>
@@ -292,7 +309,12 @@ function ChapterItem({
           onClick={() => {
             selectChapter(index);
           }}
-          className="h-auto justify-start p-0 text-left font-display text-heading-sm font-semibold"
+          className={cn(
+            // No hover change: picking a place is its own feedback.
+            "h-auto justify-start p-0 text-left font-display text-heading-sm font-semibold hover:opacity-100",
+            // The open place in the page's tone (its own colour, once its marks are up).
+            isExpanded && "text-foreground-tone",
+          )}
         >
           {chapter.place.label}
         </Button>
@@ -307,7 +329,9 @@ function ChapterItem({
         )}
       >
         <div className="overflow-hidden">
-          <BodyText className="pb-s pt-s">{chapter.text}</BodyText>
+          <BodyText className="pb-s pt-s text-foreground-tone">
+            {chapter.text}
+          </BodyText>
         </div>
       </div>
     </li>

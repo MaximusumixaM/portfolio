@@ -141,13 +141,13 @@ export function SiteExperience({
               strokeWidth="1"
               pathLength={1}
               strokeDasharray="1"
-              className="stroke-foreground-default"
+              className="stroke-foreground-tone"
               style={{ opacity: 0, strokeDashoffset: 1 }}
             />
             <circle
               ref={cityDotRef}
               r="2"
-              className="fill-foreground-default"
+              className="fill-foreground-tone"
               style={{ opacity: 0 }}
             />
           </svg>

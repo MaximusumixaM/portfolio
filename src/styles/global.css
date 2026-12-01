@@ -206,6 +206,12 @@
   --color-border-strong: var(--theme-border-strong);
   --color-border-accent: var(--theme-border-accent);
   --color-border-focus: var(--theme-border-focus);
+
+  /* The tone: neutral by default, the current place's colours on About's story (semantic.css). */
+  --color-foreground-tone: var(--theme-tone-default);
+  --color-background-tone-faint: var(--theme-tone-faint);
+  --color-border-tone: var(--theme-tone-border);
+  --color-background-tone-surface: var(--theme-tone-surface);
 }
 
 *,

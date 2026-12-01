@@ -1,52 +1,234 @@
-/* Theme-aware roles mapped to base.css values; light is :root, dark overrides via prefers-color-scheme. */
+/* Theme-aware roles mapped to base.css values; light is :root, dark overrides via prefers-color-scheme.
+   Greys name a mauve step, the same step in both modes (dark swaps in the dark scale). */
 
 :root {
   /* background */
-  --theme-bg-default: var(--neutral-50);
-  --theme-bg-default-hover: var(--neutral-100);
-  --theme-bg-secondary: var(--neutral-200);
+  --theme-bg-default: var(--mauve-1);
+  --theme-bg-default-hover: var(--mauve-3);
+  --theme-bg-secondary: var(--mauve-4);
   --theme-bg-accent-default: var(--blue-600);
   --theme-bg-accent-hover: var(--blue-700);
 
-  /* foreground */
-  --theme-fg-default: var(--neutral-950);
-  --theme-fg-default-hover: var(--neutral-700);
-  --theme-fg-secondary: var(--neutral-700);
-  --theme-fg-tertiary: var(--neutral-500);
+  /* foreground: text, then secondary halfway to the muted step (keeping three readable levels),
+     then the muted step itself */
+  --theme-fg-default: var(--mauve-12);
+  --theme-fg-default-hover: color-mix(
+    in srgb,
+    var(--mauve-11),
+    var(--mauve-12)
+  );
+  --theme-fg-secondary: color-mix(in srgb, var(--mauve-11), var(--mauve-12));
+  --theme-fg-tertiary: var(--mauve-11);
   --theme-fg-accent-default: var(--blue-600);
-  --theme-fg-on-accent: var(--neutral-50);
+  --theme-fg-on-accent: var(--mauve-1);
   --theme-fg-brand: var(--crimson-700);
 
   /* border */
-  --theme-border-default: var(--neutral-200);
-  --theme-border-strong: var(--neutral-400);
+  --theme-border-default: var(--mauve-6);
+  --theme-border-strong: var(--mauve-8);
   --theme-border-accent: var(--blue-600);
   --theme-border-focus: var(--blue-600);
+
+  /* places: a default colour each, and its faint and border tints mixed into the page */
+  --theme-place-wash: 2.5%;
+  --theme-place-tint: 10%;
+  --theme-place-edge: 25%;
+
+  --theme-place-canada-default: var(--canada-red);
+  --theme-place-sweden-default: var(--sweden-gold);
+  --theme-place-germany-default: var(--germany-petrol);
+  --theme-place-boston-default: var(--boston-green);
+
+  --theme-place-canada-faint: color-mix(
+    in srgb,
+    var(--theme-place-canada-default) var(--theme-place-tint),
+    var(--theme-bg-default)
+  );
+  --theme-place-germany-faint: color-mix(
+    in srgb,
+    var(--theme-place-germany-default) var(--theme-place-tint),
+    var(--theme-bg-default)
+  );
+  --theme-place-boston-faint: color-mix(
+    in srgb,
+    var(--theme-place-boston-default) var(--theme-place-tint),
+    var(--theme-bg-default)
+  );
+  /* Sweden's gold tints are hand-picked (mixing gave a beige). For the blue fallback, point its
+     default at var(--sweden-blue) and mix these like the others. */
+  --theme-place-sweden-faint: var(--sweden-gold-faint);
+
+  --theme-place-canada-border: color-mix(
+    in srgb,
+    var(--theme-place-canada-default) var(--theme-place-edge),
+    var(--theme-bg-default)
+  );
+  --theme-place-germany-border: color-mix(
+    in srgb,
+    var(--theme-place-germany-default) var(--theme-place-edge),
+    var(--theme-bg-default)
+  );
+  --theme-place-boston-border: color-mix(
+    in srgb,
+    var(--theme-place-boston-default) var(--theme-place-edge),
+    var(--theme-bg-default)
+  );
+  --theme-place-sweden-border: var(--sweden-gold-border);
+
+  /* subtle: a quarter of the faint, for a whole surface (the page behind a place) */
+  --theme-place-canada-subtle: color-mix(
+    in srgb,
+    var(--theme-place-canada-default) var(--theme-place-wash),
+    var(--theme-bg-default)
+  );
+  --theme-place-germany-subtle: color-mix(
+    in srgb,
+    var(--theme-place-germany-default) var(--theme-place-wash),
+    var(--theme-bg-default)
+  );
+  --theme-place-boston-subtle: color-mix(
+    in srgb,
+    var(--theme-place-boston-default) var(--theme-place-wash),
+    var(--theme-bg-default)
+  );
+  /* Sweden's from its hand-picked faint gold, an eighth of it into the page (so it stays yellow;
+     yellow reads stronger, so it washes lighter than the others). */
+  --theme-place-sweden-subtle: color-mix(
+    in srgb,
+    var(--sweden-gold-faint) 12.5%,
+    var(--theme-bg-default)
+  );
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
     /* background */
-    --theme-bg-default: var(--neutral-950);
-    --theme-bg-default-hover: var(--neutral-900);
-    --theme-bg-secondary: var(--neutral-800);
+    --theme-bg-default: var(--mauve-dark-1);
+    --theme-bg-default-hover: var(--mauve-dark-3);
+    --theme-bg-secondary: var(--mauve-dark-4);
     --theme-bg-accent-default: var(--blue-600);
     --theme-bg-accent-hover: var(--blue-500);
 
     /* foreground */
-    --theme-fg-default: var(--neutral-50);
-    --theme-fg-default-hover: var(--neutral-300);
-    --theme-fg-secondary: var(--neutral-300);
-    --theme-fg-tertiary: var(--neutral-400);
+    --theme-fg-default: var(--mauve-dark-12);
+    --theme-fg-default-hover: color-mix(
+      in srgb,
+      var(--mauve-dark-11),
+      var(--mauve-dark-12)
+    );
+    --theme-fg-secondary: color-mix(
+      in srgb,
+      var(--mauve-dark-11),
+      var(--mauve-dark-12)
+    );
+    --theme-fg-tertiary: var(--mauve-dark-11);
     --theme-fg-accent-default: var(--blue-400);
-    --theme-fg-on-accent: var(--neutral-50);
+    --theme-fg-on-accent: var(--mauve-1);
     /* Lifted, so the deep crimson still reads on black. */
     --theme-fg-brand: var(--crimson-400);
 
     /* border */
-    --theme-border-default: var(--neutral-800);
-    --theme-border-strong: var(--neutral-600);
+    --theme-border-default: var(--mauve-dark-6);
+    --theme-border-strong: var(--mauve-dark-8);
     --theme-border-accent: var(--blue-400);
     --theme-border-focus: var(--blue-400);
+
+    /* places: lifted colours, stronger tints (Sweden yellow either way, mixed like the rest) */
+    --theme-place-wash: 3.5%;
+    --theme-place-tint: 14%;
+    --theme-place-edge: 30%;
+
+    --theme-place-canada-default: var(--canada-red-lifted);
+    --theme-place-sweden-default: var(--sweden-yellow);
+    --theme-place-germany-default: var(--germany-petrol-lifted);
+    --theme-place-boston-default: var(--boston-green-lifted);
+
+    --theme-place-sweden-faint: color-mix(
+      in srgb,
+      var(--theme-place-sweden-default) var(--theme-place-tint),
+      var(--theme-bg-default)
+    );
+    --theme-place-sweden-border: color-mix(
+      in srgb,
+      var(--theme-place-sweden-default) var(--theme-place-edge),
+      var(--theme-bg-default)
+    );
+    /* Half the others' wash, as in light mode. */
+    --theme-place-sweden-subtle: color-mix(
+      in srgb,
+      var(--theme-place-sweden-default) calc(var(--theme-place-wash) / 2),
+      var(--theme-bg-default)
+    );
   }
+}
+
+/* The tone: the colours that follow the page's theme. With no place, the usual neutrals; with
+   data-place on the root (About's story, on a place), that place's colours. Each has a target
+   (`-to`, which switches at once, for the canvas to blend towards) and the tone itself, registered
+   below so the browser cross-fades it for everything using it. */
+:root {
+  --theme-tone-default-to: var(--theme-fg-default);
+  --theme-tone-faint-to: var(--theme-bg-secondary);
+  --theme-tone-border-to: var(--theme-border-strong);
+  --theme-tone-surface-to: var(--theme-bg-default);
+
+  --theme-tone-default: var(--theme-tone-default-to);
+  --theme-tone-faint: var(--theme-tone-faint-to);
+  --theme-tone-border: var(--theme-tone-border-to);
+  --theme-tone-surface: var(--theme-tone-surface-to);
+  transition:
+    --theme-tone-default 0.2s ease-out,
+    --theme-tone-faint 0.2s ease-out,
+    --theme-tone-border 0.2s ease-out,
+    --theme-tone-surface 0.2s ease-out;
+}
+:root[data-place="canada"] {
+  --theme-tone-default-to: var(--theme-place-canada-default);
+  --theme-tone-faint-to: var(--theme-place-canada-faint);
+  --theme-tone-border-to: var(--theme-place-canada-border);
+  --theme-tone-surface-to: var(--theme-place-canada-subtle);
+}
+:root[data-place="sweden"] {
+  --theme-tone-default-to: var(--theme-place-sweden-default);
+  --theme-tone-faint-to: var(--theme-place-sweden-faint);
+  --theme-tone-border-to: var(--theme-place-sweden-border);
+  --theme-tone-surface-to: var(--theme-place-sweden-subtle);
+}
+:root[data-place="germany"] {
+  --theme-tone-default-to: var(--theme-place-germany-default);
+  --theme-tone-faint-to: var(--theme-place-germany-faint);
+  --theme-tone-border-to: var(--theme-place-germany-border);
+  --theme-tone-surface-to: var(--theme-place-germany-subtle);
+}
+:root[data-place="boston"] {
+  --theme-tone-default-to: var(--theme-place-boston-default);
+  --theme-tone-faint-to: var(--theme-place-boston-faint);
+  --theme-tone-border-to: var(--theme-place-boston-border);
+  --theme-tone-surface-to: var(--theme-place-boston-subtle);
+}
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    transition: none;
+  }
+}
+
+@property --theme-tone-default {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #000;
+}
+@property --theme-tone-faint {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #000;
+}
+@property --theme-tone-border {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #000;
+}
+@property --theme-tone-surface {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #fff;
 }

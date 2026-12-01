@@ -29,6 +29,8 @@ const backgroundColors = [
   "background-default",
   "background-default-hover",
   "background-secondary",
+  "background-tone-faint",
+  "background-tone-surface",
   "background-accent-default",
   "background-accent-hover",
 ];
@@ -40,12 +42,14 @@ const foregroundColors = [
   "foreground-accent-default",
   "foreground-on-accent",
   "foreground-brand",
+  "foreground-tone",
 ];
 const borderColors = [
   "border-default",
   "border-strong",
   "border-accent",
   "border-focus",
+  "border-tone",
 ];
 
 const twMerge = extendTailwindMerge({

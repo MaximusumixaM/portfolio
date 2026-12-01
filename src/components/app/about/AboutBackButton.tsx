@@ -47,7 +47,7 @@ export function AboutBackButton({ startsShown }: AboutBackButtonProps) {
       <Button
         variant="ghost"
         onClick={leaveAbout}
-        className="font-display text-large font-light tracking-widest"
+        className="font-display text-large font-light tracking-widest text-foreground-tone"
       >
         {/* Sized and coloured by the text, thin-stroked to sit with the light type. Inline, so
             `align-middle` centres it on the lowercase letters rather than the line box. */}

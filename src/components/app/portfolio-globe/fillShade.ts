@@ -3,11 +3,6 @@ import * as THREE from "three";
 import type { GlobePolygon } from "./globePolygons";
 import { findGroupPolygon } from "./outlineReveal";
 
-/** How far a marked country's fill moves from the page colour towards the ink — a light shade. */
-const COUNTRY_TINT = 0.1;
-/** Opacity of the wash over a marked province, which sits on top of its country's shade. */
-const REGION_OPACITY = 0.35;
-
 const tint = new THREE.Color();
 
 /** `instanceof` here would narrow to three's `any`-parameterised class; the type tag is exact. */
@@ -47,31 +42,31 @@ export function collectFills(
   return fills;
 }
 
-/** Tints `country`'s opaque fill towards `ink` by `amount` (0–1); the rest rest at `surface`. */
+/** Shades `country`'s opaque fill from `surface` to `faint` by `amount` (0–1); the rest rest at `surface`. */
 export function shadeCountry(
   fills: ReadonlyMap<string, readonly THREE.MeshBasicMaterial[]>,
   country: string | undefined,
   amount: number,
   surface: THREE.Color,
-  ink: THREE.Color,
+  faint: THREE.Color,
 ): void {
   for (const [code, materials] of fills) {
-    tint.copy(surface).lerp(ink, code === country ? amount * COUNTRY_TINT : 0);
+    tint.copy(surface).lerp(faint, code === country ? amount : 0);
     for (const material of materials) material.color.copy(tint);
   }
 }
 
-/** Washes `region`'s clear fill in `ink` by `amount` (0–1); the rest stay clear. */
+/** Fills `region`'s clear fill in `color`, fading in by `amount` (0–1); the rest stay clear. */
 export function shadeRegion(
   fills: ReadonlyMap<string, readonly THREE.MeshBasicMaterial[]>,
   region: string | undefined,
   amount: number,
-  ink: THREE.Color,
+  color: THREE.Color,
 ): void {
   for (const [code, materials] of fills) {
-    const opacity = code === region ? amount * REGION_OPACITY : 0;
+    const opacity = code === region ? amount : 0;
     for (const material of materials) {
-      material.color.copy(ink);
+      material.color.copy(color);
       material.opacity = opacity;
     }
   }
