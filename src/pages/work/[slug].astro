@@ -5,6 +5,7 @@ import { SiteExperience } from "../../components/app/SiteExperience";
 import { loadChapters } from "../../data/chapters";
 import { loadExperience } from "../../data/experience";
 import { loadProjects } from "../../data/projects";
+import { loadVideoSections } from "../../data/videos";
 import Layout from "../../layouts/Layout.astro";
 
 export const getStaticPaths = (async () => {
@@ -13,10 +14,11 @@ export const getStaticPaths = (async () => {
 }) satisfies GetStaticPaths;
 
 const { slug } = Astro.params;
-const [chapters, projects, experience] = await Promise.all([
+const [chapters, projects, experience, videoSections] = await Promise.all([
   loadChapters(),
   loadProjects(),
   loadExperience(),
+  loadVideoSections(),
 ]);
 const project = projects.find(({ id }) => id === slug);
 if (project === undefined) {
@@ -34,6 +36,7 @@ if (project === undefined) {
     chapters={chapters}
     projects={projects}
     experience={experience}
+    videoSections={videoSections}
     initialView={{ kind: "project", projectId: project.id }}
   />
 </Layout>

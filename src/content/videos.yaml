@@ -1,0 +1,44 @@
+# About's Videos tab: sections in order, each with an optional description and videos.
+# A video without a `vimeoId` shows as a placeholder block; add the number from its Vimeo URL
+# (vimeo.com/123456789 → vimeoId: "123456789") to embed the player.
+- id: snacklads
+  title: Snack Lads
+  description: Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.
+  # The channel: linked beside the title, its avatar (saved in public/) beside the description.
+  channel:
+    platform: youtube
+    url: https://www.youtube.com/channel/UC2rYetuJBz3CfTzHn8BCHog
+    avatar: /videos/snack-lads.jpg
+  videos: []
+- id: project-videos
+  title: Project videos
+  description: Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.
+  channel:
+    platform: vimeo
+    url: https://vimeo.com/user84047752
+  # The latest six from Vimeo, newest first. Descriptions are placeholders.
+  videos:
+    - id: phorm
+      title: PHORM
+      vimeoId: "698015765"
+      description: Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+    - id: reflektor
+      title: Reflektor Demo
+      vimeoId: "642849551"
+      description: Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+    - id: neighbourhood-hub
+      title: Neighbourhood Hub
+      vimeoId: "485644825"
+      description: Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.
+    - id: adonis
+      title: ADONIS
+      vimeoId: "397061649"
+      description: Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+    - id: vpl
+      title: VPL Service Design Project
+      vimeoId: "330889171"
+      description: Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+    - id: carry-ai
+      title: Carry AI v2 Test Video
+      vimeoId: "302742390"
+      description: Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.

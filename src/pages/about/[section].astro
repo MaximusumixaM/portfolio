@@ -9,6 +9,7 @@ import { SiteExperience } from "../../components/app/SiteExperience";
 import { loadChapters } from "../../data/chapters";
 import { loadExperience } from "../../data/experience";
 import { loadProjects } from "../../data/projects";
+import { loadVideoSections } from "../../data/videos";
 import Layout from "../../layouts/Layout.astro";
 
 // Each About section but the story (which is /about itself) at its own URL, opening straight on it.
@@ -21,10 +22,11 @@ const { section } = Astro.params;
 if (section === undefined || !isAboutSection(section)) {
   throw new Error(`Expected an About section for /about/${String(section)}`);
 }
-const [chapters, projects, experience] = await Promise.all([
+const [chapters, projects, experience, videoSections] = await Promise.all([
   loadChapters(),
   loadProjects(),
   loadExperience(),
+  loadVideoSections(),
 ]);
 const title = `${section.charAt(0).toUpperCase()}${section.slice(1)}`;
 ---
@@ -39,6 +41,7 @@ const title = `${section.charAt(0).toUpperCase()}${section.slice(1)}`;
     chapters={chapters}
     projects={projects}
     experience={experience}
+    videoSections={videoSections}
     initialView={{ kind: "about", section }}
   />
 </Layout>

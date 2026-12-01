@@ -1,6 +1,28 @@
 import { file, glob } from "astro/loaders";
 import { z } from "astro/zod";
 import { defineCollection } from "astro:content";
+import { parse } from "yaml";
+
+/**
+ * Reads a YAML list numbering each entry by its place in the file (`order`), since the file loader
+ * hands entries back by id; these lists are meant to read in the order they're written.
+ */
+function parseInFileOrder(text: string): Record<string, unknown>[] {
+  const parsed: unknown = parse(text);
+  if (!Array.isArray(parsed)) throw new Error("Expected a YAML list");
+  const entries: unknown[] = parsed;
+  return entries.map((entry, order) => {
+    if (typeof entry !== "object" || entry === null) {
+      throw new Error(`Expected entry ${String(order)} to be an object`);
+    }
+    return { ...entry, order };
+  });
+}
+
+/** A YAML list file whose entries keep the order they're written in. */
+function orderedFile(path: string) {
+  return file(path, { parser: parseInFileOrder });
+}
 
 // Stops on the About journey, one file per country; `order` sets the route round the globe.
 const chapters = defineCollection({
@@ -29,10 +51,12 @@ const chapters = defineCollection({
   }),
 });
 
-// The Experience tab: work, awards and skills, each a list in one file, kept in file order.
+// The Experience tab: work, awards and skills, each a list in one file, read in file order.
 const work = defineCollection({
-  loader: file("src/content/experience/work.yaml"),
+  loader: orderedFile("src/content/experience/work.yaml"),
   schema: z.object({
+    /** Its place in the file (set by the loader). */
+    order: z.number().int(),
     role: z.string(),
     organisation: z.string(),
     place: z.string(),
@@ -42,8 +66,10 @@ const work = defineCollection({
 });
 
 const awards = defineCollection({
-  loader: file("src/content/experience/awards.yaml"),
+  loader: orderedFile("src/content/experience/awards.yaml"),
   schema: z.object({
+    /** Its place in the file (set by the loader). */
+    order: z.number().int(),
     title: z.string(),
     issuer: z.string(),
     description: z.string(),
@@ -53,8 +79,10 @@ const awards = defineCollection({
 });
 
 const skills = defineCollection({
-  loader: file("src/content/experience/skills.yaml"),
+  loader: orderedFile("src/content/experience/skills.yaml"),
   schema: z.object({
+    /** Its place in the file (set by the loader). */
+    order: z.number().int(),
     name: z.string(),
     /** The subsection it's listed under (e.g. "Design", "Video production"), in file order. */
     group: z.string(),
@@ -85,4 +113,40 @@ const projects = defineCollection({
   }),
 });
 
-export const collections = { chapters, projects, work, awards, skills };
+// About's Videos tab: sections in order (Snacklads, project videos, …), each with its videos.
+const videoSections = defineCollection({
+  loader: orderedFile("src/content/videos.yaml"),
+  schema: z.object({
+    /** Its place in the file (set by the loader). */
+    order: z.number().int(),
+    title: z.string(),
+    description: z.string().optional(),
+    /** The channel the section's videos live on: linked beside the title, its avatar by the description. */
+    channel: z
+      .object({
+        platform: z.enum(["youtube", "vimeo"]),
+        url: z.url(),
+        /** A path under `public/`. */
+        avatar: z.string().optional(),
+      })
+      .optional(),
+    videos: z.array(
+      z.object({
+        id: z.string(),
+        title: z.string(),
+        description: z.string(),
+        /** The number in the video's Vimeo URL; without one it shows as a placeholder. */
+        vimeoId: z.string().regex(/^\d+$/).optional(),
+      }),
+    ),
+  }),
+});
+
+export const collections = {
+  chapters,
+  projects,
+  work,
+  awards,
+  skills,
+  videoSections,
+};

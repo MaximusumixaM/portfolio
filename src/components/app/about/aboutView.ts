@@ -21,6 +21,7 @@ export const ABOUT_SECTIONS = [
   "experience",
   "drawings",
   "photos",
+  "videos",
 ] as const;
 export type AboutSection = (typeof ABOUT_SECTIONS)[number];
 

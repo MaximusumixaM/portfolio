@@ -18,6 +18,8 @@ import {
 import type { Chapter, Chapters } from "./chapter";
 import { Collage, PLACEHOLDER_DRAWINGS, PLACEHOLDER_PHOTOS } from "./Collage";
 import type { Experience } from "./experience";
+import type { VideoSections } from "./videos";
+import { VideosSection } from "./VideosSection";
 
 import { useGlobeDrag } from "@/components/app/portfolio-globe/useGlobeDrag";
 import { usePrefersReducedMotion } from "@/components/lib/usePrefersReducedMotion";
@@ -37,6 +39,7 @@ const SECTION_LABELS: Record<AboutSection, string> = {
   experience: "Experience",
   drawings: "Drawings",
   photos: "Photos",
+  videos: "Videos",
 };
 
 // The About page: a screen sitting just off to the right of the portfolio, panned across into view
@@ -51,6 +54,7 @@ export interface AboutPanelProps {
   initialSection: AboutSection;
   chapters: Chapters;
   experience: Experience;
+  videoSections: VideoSections;
   /** Lands on the heading of the place whose marks are on the globe — where the leader line runs. */
   titleRef: React.Ref<HTMLHeadingElement>;
 }
@@ -60,6 +64,7 @@ export function AboutPanel({
   initialSection,
   chapters,
   experience,
+  videoSections,
   titleRef,
 }: AboutPanelProps) {
   const activeChapter = useActiveChapter();
@@ -148,8 +153,10 @@ export function AboutPanel({
           >
             About
           </Heading>
-          {/* Across the top, above every slide, just under the header. */}
-          <div className="absolute inset-x-0 top-0 z-20 flex px-m pt-xl md:justify-center md:px-l">
+          {/* Across the top, above every slide, just under the header. Frosted from the top of the
+              screen down past the tabs (the header's strip, extended), so slides scrolling under
+              the header and the tabs blur out of their way. */}
+          <div className="absolute inset-x-0 top-0 z-20 flex bg-background-default/70 px-m pb-s pt-xl backdrop-blur-large backdrop-saturate-150 md:justify-center md:px-l">
             <TabsList aria-label="About" className="max-w-full">
               {ABOUT_SECTIONS.map((id) => (
                 <TabsTrigger key={id} value={id}>
@@ -210,6 +217,11 @@ export function AboutPanel({
             <Slide value="photos" isShown={section === "photos"}>
               <WideSlide>
                 <Collage items={PLACEHOLDER_PHOTOS} label="Photos" />
+              </WideSlide>
+            </Slide>
+            <Slide value="videos" isShown={section === "videos"}>
+              <WideSlide>
+                <VideosSection sections={videoSections} />
               </WideSlide>
             </Slide>
           </div>

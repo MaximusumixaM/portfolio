@@ -17,6 +17,7 @@ import {
 import type { Chapters } from "@/components/app/about/chapter";
 import type { Experience } from "@/components/app/about/experience";
 import { useLeaderLine } from "@/components/app/about/useLeaderLine";
+import type { VideoSections } from "@/components/app/about/videos";
 import { AboutLink } from "@/components/app/AboutLink";
 import { HeaderBackdrop } from "@/components/app/HeaderBackdrop";
 import { HeroSection } from "@/components/app/max-hero/HeroSection";
@@ -44,6 +45,8 @@ export interface SiteExperienceProps {
   projects: readonly Project[];
   /** About's Experience tab: work, awards and skills. */
   experience: Experience;
+  /** About's Videos tab, section by section. */
+  videoSections: VideoSections;
   /** For a page loaded at /about or a project's URL: it opens straight onto that view. */
   initialView?: SiteView;
 }
@@ -55,6 +58,7 @@ export function SiteExperience({
   chapters,
   projects,
   experience,
+  videoSections,
   initialView = PORTFOLIO_VIEW,
 }: SiteExperienceProps) {
   const { overlayRef, labelRef, lineRef, cityDotRef, drawFrom } =
@@ -119,6 +123,7 @@ export function SiteExperience({
           }
           chapters={chapters}
           experience={experience}
+          videoSections={videoSections}
           titleRef={labelRef}
         />
 

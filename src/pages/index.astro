@@ -3,12 +3,14 @@ import { SiteExperience } from "../components/app/SiteExperience";
 import { loadChapters } from "../data/chapters";
 import { loadExperience } from "../data/experience";
 import { loadProjects } from "../data/projects";
+import { loadVideoSections } from "../data/videos";
 import Layout from "../layouts/Layout.astro";
 
-const [chapters, projects, experience] = await Promise.all([
+const [chapters, projects, experience, videoSections] = await Promise.all([
   loadChapters(),
   loadProjects(),
   loadExperience(),
+  loadVideoSections(),
 ]);
 ---
 
@@ -18,5 +20,6 @@ const [chapters, projects, experience] = await Promise.all([
     chapters={chapters}
     projects={projects}
     experience={experience}
+    videoSections={videoSections}
   />
 </Layout>
