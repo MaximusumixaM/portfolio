@@ -1,7 +1,8 @@
-import { ArrowUpRight, Play } from "lucide-react";
+import { Play } from "lucide-react";
 
 import type { VideoSection, VideoSections } from "./videos";
 
+import { OutboundLink } from "@/components/peduncle/OutboundLink";
 import { BodyText, Heading } from "@/components/peduncle/Typography";
 
 export interface VideosSectionProps {
@@ -35,15 +36,9 @@ function VideoGroup({ section }: { section: VideoSection }) {
           {section.title}
         </Heading>
         {channel !== undefined && (
-          <a
-            href={channel.url}
-            target="_blank"
-            rel="noreferrer"
-            className="flex items-center gap-xxs font-sans text-medium text-foreground-secondary transition-colors hover:text-foreground-default focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-focus"
-          >
+          <OutboundLink href={channel.url}>
             Watch on {PLATFORM_NAMES[channel.platform]}
-            <ArrowUpRight aria-hidden="true" className="size-[1em]" />
-          </a>
+          </OutboundLink>
         )}
       </div>
       {section.description !== undefined && (

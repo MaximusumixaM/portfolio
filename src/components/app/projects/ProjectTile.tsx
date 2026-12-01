@@ -45,10 +45,12 @@ export function ProjectTile({ project }: ProjectTileProps) {
         />
         <div className="relative flex flex-col gap-xs">
           <Heading level="h3">{project.title}</Heading>
-          <ul aria-label="Tags" className="flex flex-wrap gap-xs">
+          <ul aria-label="Tags" className="flex flex-wrap gap-s">
             {project.tags.map((tag) => (
               <li key={tag}>
-                <Badge size="sm">{tag}</Badge>
+                <Badge size="sm" className="px-s py-xs font-semibold">
+                  {tag}
+                </Badge>
               </li>
             ))}
           </ul>

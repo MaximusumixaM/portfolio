@@ -5,41 +5,67 @@ import { cn } from "@/components/lib/utils";
 
 // Radix tabs (roles, arrow-key movement between tabs, the active tab in the tab order) styled as a
 // row of words: the current one semibold and in full colour, the rest a weight lighter and
-// receding, with one underline that slides along to the selection.
+// receding: an underline slides along to the selection, and a grey one follows the pointer.
 
 export const Tabs = TabsPrimitive.Root;
 
 export type TabsListProps = React.ComponentProps<typeof TabsPrimitive.List>;
 
-/** A row of tabs with one underline that slides to whichever is selected. */
+/**
+ * A row of tabs, the selected one underlined, the line sliding along as the selection moves. A
+ * second, grey line follows the pointer across the row while it's over the tabs, and tucks back
+ * under the selected one's when it leaves.
+ */
 export function TabsList({ className, children, ...props }: TabsListProps) {
   const listRef = useRef<HTMLDivElement>(null);
-  const underlineRef = useRef<HTMLSpanElement>(null);
+  const selectedLineRef = useRef<HTMLSpanElement>(null);
+  const hoverLineRef = useRef<HTMLSpanElement>(null);
 
-  // Follows the selected tab (its state, and its size as fonts load or the row reflows). The first
-  // placement lands without sliding; after that the move animates.
+  // Each line follows its tab (the selection's state, the pointer, and their sizes as fonts load or
+  // the row reflows). The first placement lands without sliding; after that every move animates.
   useEffect(() => {
     const list = listRef.current;
-    const underline = underlineRef.current;
-    if (list === null || underline === null) return;
+    const selectedLine = selectedLineRef.current;
+    const hoverLine = hoverLineRef.current;
+    if (list === null || selectedLine === null || hoverLine === null) return;
     const row = list;
-    const line = underline;
-    function place() {
-      const selected = row.querySelector<HTMLElement>(
-        '[role="tab"][data-state="active"]',
-      );
-      if (selected === null) {
+    const selectionLine = selectedLine;
+    const pointerLine = hoverLine;
+    let hovered: HTMLElement | null = null;
+    function underline(line: HTMLElement, tab: HTMLElement | null) {
+      if (tab === null) {
         line.style.opacity = "0";
         return;
       }
       line.style.opacity = "1";
-      line.style.transform = `translateX(${String(selected.offsetLeft)}px)`;
-      line.style.width = `${String(selected.offsetWidth)}px`;
+      line.style.transform = `translateX(${String(tab.offsetLeft)}px)`;
+      line.style.width = `${String(tab.offsetWidth)}px`;
+    }
+    function place() {
+      const selected = row.querySelector<HTMLElement>(
+        '[role="tab"][data-state="active"]',
+      );
+      underline(selectionLine, selected);
+      underline(pointerLine, hovered ?? selected);
+    }
+    function handleOver(event: PointerEvent) {
+      if (!(event.target instanceof Element)) return;
+      const tab = event.target.closest<HTMLElement>('[role="tab"]');
+      if (tab === null || tab === hovered) return;
+      hovered = tab;
+      place();
+    }
+    function handleLeave() {
+      hovered = null;
+      place();
     }
     place();
     const frame = requestAnimationFrame(() => {
-      line.dataset.settled = "";
+      selectedLine.dataset.settled = "";
+      hoverLine.dataset.settled = "";
     });
+    row.addEventListener("pointerover", handleOver);
+    row.addEventListener("pointerleave", handleLeave);
     const selection = new MutationObserver(place);
     selection.observe(row, {
       subtree: true,
@@ -51,10 +77,15 @@ export function TabsList({ className, children, ...props }: TabsListProps) {
     for (const tab of row.querySelectorAll('[role="tab"]')) sizes.observe(tab);
     return () => {
       cancelAnimationFrame(frame);
+      row.removeEventListener("pointerover", handleOver);
+      row.removeEventListener("pointerleave", handleLeave);
       selection.disconnect();
       sizes.disconnect();
     };
   }, []);
+
+  const line =
+    "pointer-events-none absolute bottom-0 left-0 h-px w-0 opacity-0 data-settled:transition-[transform,width] data-settled:duration-300 data-settled:ease-out motion-reduce:transition-none";
 
   return (
     <TabsPrimitive.List
@@ -63,10 +94,16 @@ export function TabsList({ className, children, ...props }: TabsListProps) {
       {...props}
     >
       {children}
+      {/* The pointer's line first, so the selection's draws over it where they meet. */}
       <span
-        ref={underlineRef}
+        ref={hoverLineRef}
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-0 left-0 h-px w-0 bg-foreground-default opacity-0 data-settled:transition-[transform,width] data-settled:duration-300 data-settled:ease-out motion-reduce:transition-none"
+        className={cn(line, "bg-border-strong")}
+      />
+      <span
+        ref={selectedLineRef}
+        aria-hidden="true"
+        className={cn(line, "bg-foreground-default")}
       />
     </TabsPrimitive.List>
   );
