@@ -212,6 +212,7 @@
   --color-background-tone-faint: var(--theme-tone-faint);
   --color-border-tone: var(--theme-tone-border);
   --color-background-tone-surface: var(--theme-tone-surface);
+  --color-background-tone-strong: var(--theme-tone-surface-strong);
 }
 
 *,
@@ -225,6 +226,37 @@ body {
   margin: 0;
   width: 100%;
   min-height: 100%;
+}
+
+/* Inside a part of the page with its own roles (a project's palette, set inline), the colours re-read
+   them; at the root they were worked out once, from the page's own. */
+[data-palette] {
+  --color-background-default: var(--theme-bg-default);
+  --color-background-default-hover: var(--theme-bg-default-hover);
+  --color-background-secondary: var(--theme-bg-secondary);
+  --color-background-accent-default: var(--theme-bg-accent-default);
+  --color-background-accent-hover: var(--theme-bg-accent-hover);
+  --color-foreground-default: var(--theme-fg-default);
+  --color-foreground-default-hover: var(--theme-fg-default-hover);
+  --color-foreground-secondary: var(--theme-fg-secondary);
+  --color-foreground-tertiary: var(--theme-fg-tertiary);
+  --color-foreground-accent-default: var(--theme-fg-accent-default);
+  --color-foreground-on-accent: var(--theme-fg-on-accent);
+  --color-foreground-brand: var(--theme-fg-brand);
+  --color-border-default: var(--theme-border-default);
+  --color-border-strong: var(--theme-border-strong);
+  --color-border-accent: var(--theme-border-accent);
+  --color-border-focus: var(--theme-border-focus);
+  color: var(--color-foreground-default);
+}
+
+/* Where a part of the page sets its own tone (a project's layer), the tone colours re-read it. */
+[data-tone] {
+  --color-foreground-tone: var(--theme-tone-default);
+  --color-background-tone-faint: var(--theme-tone-faint);
+  --color-border-tone: var(--theme-tone-border);
+  --color-background-tone-surface: var(--theme-tone-surface);
+  --color-background-tone-strong: var(--theme-tone-surface-strong);
 }
 
 @layer base {

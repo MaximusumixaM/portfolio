@@ -2,8 +2,8 @@ order: 6
 title: 3D Modeling
 tile: standard
 tags: ["3D", "Rendering"]
-# Placeholder until colour is designed (Q53): stands in for the project's own colour.
-color: "#2a9d8f"
+# The glowing ember of the renders.
+color: "#e5532c"
 summary: Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.
 # Placeholder sections until the real write-up (Q6, Q33).
 sections:

@@ -2,8 +2,8 @@ order: 2
 title: B2B Music Licensing Service
 tile: standard
 tags: ["Service design", "Web app"]
-# Placeholder until colour is designed (Q53): stands in for the project's own colour.
-color: "#7c5cd6"
+# The service's own blue: its selection colour and the artist header's bright band.
+color: "#1a7ccb"
 summary: Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.
 # Placeholder sections until the real write-up (Q6, Q33).
 sections:

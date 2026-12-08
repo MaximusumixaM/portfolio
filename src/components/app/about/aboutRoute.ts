@@ -119,7 +119,8 @@ export function useAboutRoute(initialView: SiteView): void {
   useEffect(() => {
     if (!isOpen) return;
     function handleKeyDown(event: KeyboardEvent) {
-      if (event.key === "Escape") leaveAbout();
+      // A dialog over it (a drawing, the hockey game) closes on this Escape and marks it handled.
+      if (event.key === "Escape" && !event.defaultPrevented) leaveAbout();
     }
     window.addEventListener("keydown", handleKeyDown);
     return () => {

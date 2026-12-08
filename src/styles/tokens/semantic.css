@@ -176,6 +176,8 @@
   --theme-tone-faint: var(--theme-tone-faint-to);
   --theme-tone-border: var(--theme-tone-border-to);
   --theme-tone-surface: var(--theme-tone-surface-to);
+  /* A stronger surface (a header band, an image's place); only parts with their own tone set it. */
+  --theme-tone-surface-strong: var(--theme-bg-secondary);
   transition:
     --theme-tone-default 0.2s ease-out,
     --theme-tone-faint 0.2s ease-out,

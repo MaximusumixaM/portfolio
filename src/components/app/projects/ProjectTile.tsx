@@ -1,4 +1,9 @@
-import { projectTileId, type Project } from "./project";
+import {
+  projectTileId,
+  projectTint,
+  projectTone,
+  type Project,
+} from "./project";
 import { enterProject, isPlainClick, projectPath } from "./projectRoute";
 
 import { cn } from "@/components/lib/utils";
@@ -10,13 +15,15 @@ export interface ProjectTileProps {
 }
 
 /**
- * One project: a block washed faintly in its colour (where its image will go), with its title and
+ * One project: a block washed faintly in its colour (where its image will go), or set in its
+ * palette's colours as they are (its page's, so it grows into the same), with its title and
  * tags set inside at the bottom; the summary slides open beneath them on hover. The whole block is
  * the link into the project, which grows out of it. Stacked on phones; in the grid it takes
  * whatever height its row leaves.
  */
 export function ProjectTile({ project }: ProjectTileProps) {
   const isFeature = project.tile === "feature";
+  const hasPalette = project.palette !== undefined;
 
   return (
     <li
@@ -34,14 +41,21 @@ export function ProjectTile({ project }: ProjectTileProps) {
           event.preventDefault();
           enterProject(project.id);
         }}
+        data-palette={hasPalette ? "" : undefined}
+        style={hasPalette ? projectTone(project) : undefined}
         // Grows a touch on hover or keyboard focus, lifted over its neighbours (by the li) so the
         // growth isn't clipped.
         className="group relative flex w-full flex-col justify-end overflow-hidden rounded-xl p-m transition-transform duration-500 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-focus motion-safe:hover:scale-102 motion-safe:focus-visible:scale-102"
       >
         <div
           aria-hidden="true"
-          className="absolute inset-0 opacity-15 transition-opacity duration-500 ease-out group-hover:opacity-25 group-focus-visible:opacity-25"
-          style={{ backgroundColor: project.color }}
+          className={cn(
+            "absolute inset-0 transition-opacity duration-500 ease-out",
+            hasPalette
+              ? "opacity-100"
+              : "opacity-15 group-hover:opacity-25 group-focus-visible:opacity-25",
+          )}
+          style={{ backgroundColor: projectTint(project) }}
         />
         <div className="relative flex flex-col gap-xs">
           <Heading level="h3">{project.title}</Heading>

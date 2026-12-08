@@ -2,8 +2,8 @@ order: 5
 title: Adonis
 tile: standard
 tags: ["Critical design", "Speculative design"]
-# Placeholder until colour is designed (Q53): stands in for the project's own colour.
-color: "#c4553f"
+# The renders' coral-rose plinth, measured.
+color: "#a26e76"
 summary: Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.
 # Placeholder sections until the real write-up (Q6, Q33).
 sections:

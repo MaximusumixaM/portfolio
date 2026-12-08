@@ -2,8 +2,8 @@ order: 4
 title: iCrew
 tile: standard
 tags: ["Wearables", "Interaction design"]
-# Placeholder until colour is designed (Q53): stands in for the project's own colour.
-color: "#f2c200"
+# Lufthansa's yellow-amber, as on the watch face.
+color: "#f2a900"
 summary: Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.
 # Placeholder sections until the real write-up (Q6, Q33).
 sections:

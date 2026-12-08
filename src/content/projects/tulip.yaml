@@ -2,8 +2,16 @@ order: 1
 title: Tulip
 tile: feature
 tags: ["Product design", "Industrial software"]
-# Placeholder until colour is designed (Q53): stands in for the project's own colour.
-color: "#e0457b"
+# Tulip's own colours, sampled from tulip.co (the same in its light and dark modes).
+palette:
+  page: "#091723"
+  band: "#0e202e"
+  raised: "#142835"
+  text: "#ffffff"
+  secondary: "#bfc1c5"
+  muted: "#9c9ea1"
+  border: "#4b4c4f"
+  accent: "#f2eeaa"
 summary: Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.
 # Placeholder sections until the real write-up (Q6, Q33).
 sections:

@@ -16,7 +16,12 @@ import {
   type AboutSection,
 } from "./aboutView";
 import type { Chapter, Chapters } from "./chapter";
-import { Collage, PLACEHOLDER_DRAWINGS, PLACEHOLDER_PHOTOS } from "./Collage";
+import {
+  Collage,
+  OpenableCollage,
+  PLACEHOLDER_DRAWINGS,
+  PLACEHOLDER_PHOTOS,
+} from "./Collage";
 import type { Experience } from "./experience";
 import type { VideoSections } from "./videos";
 import { VideosSection } from "./VideosSection";
@@ -225,7 +230,7 @@ export function AboutPanel({
             </Slide>
             <Slide value="drawings" isShown={section === "drawings"}>
               <WideSlide>
-                <Collage
+                <OpenableCollage
                   items={PLACEHOLDER_DRAWINGS}
                   label="Hand drawings and other visual art"
                 />

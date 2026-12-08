@@ -97,6 +97,8 @@ const skills = defineCollection({
 });
 
 // The selected work, one file per project; `order` sets its place in the grid.
+const hex = z.string().regex(/^#[0-9a-f]{6}$/i);
+
 const projects = defineCollection({
   loader: glob({ pattern: "*.yaml", base: "./src/content/projects" }),
   schema: z.object({
@@ -105,8 +107,24 @@ const projects = defineCollection({
     /** `feature` takes a bigger block of the grid (Tulip). */
     tile: z.enum(["feature", "standard"]).default("standard"),
     tags: z.array(z.string()),
-    /** The project's own colour (a hex), used only as a hint of it. */
-    color: z.string().regex(/^#[0-9a-f]{6}$/i),
+    /** The project's own colour (a hex): its page's wash. None keeps it neutral. */
+    color: hex.optional(),
+    /** A brand's own colours, used exactly as they are (no mixing), in either system scheme (Tulip). */
+    palette: z
+      .object({
+        page: hex,
+        /** Its header band and image places. */
+        band: hex,
+        /** Tags and the progress strip's track. */
+        raised: hex,
+        text: hex,
+        secondary: hex,
+        muted: hex,
+        border: hex,
+        /** The progress strip's fill. */
+        accent: hex,
+      })
+      .optional(),
     summary: z.string(),
     /** The project's parts, in reading order: the page's spreads and its progress strip. */
     sections: z.array(z.object({ title: z.string(), text: z.string() })).min(1),

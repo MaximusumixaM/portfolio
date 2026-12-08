@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 
 import { useOpenProject } from "./openProject";
-import { projectTileId, type Project } from "./project";
+import { projectTileId, projectTone, type Project } from "./project";
 import { ProjectPage } from "./ProjectPage";
 
 import { revealElement } from "@/components/app/scroll/smoothScroll";
@@ -157,13 +157,13 @@ export function ProjectView({ projects, initialProjectId }: ProjectViewProps) {
       ref={layerRef}
       // Shrinking away, it no longer takes clicks or keys.
       inert={openProjectId === null}
-      className="fixed inset-0 z-40 bg-background-default"
+      // The project's own tone, set on its layer (so it's there from the server's render): its
+      // colour's wash as the surface, or its palette's colours as they are.
+      data-tone=""
+      data-palette={project.palette === undefined ? undefined : ""}
+      className="fixed inset-0 z-40 bg-background-tone-surface"
+      style={projectTone(project)}
     >
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 opacity-15"
-        style={{ backgroundColor: project.color }}
-      />
       <ProjectPage
         // A fresh page per project, so stepping to the next starts at its top.
         key={project.id}

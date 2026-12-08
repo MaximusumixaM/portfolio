@@ -31,6 +31,7 @@ const backgroundColors = [
   "background-secondary",
   "background-tone-faint",
   "background-tone-surface",
+  "background-tone-strong",
   "background-accent-default",
   "background-accent-hover",
 ];

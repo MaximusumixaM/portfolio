@@ -50,13 +50,16 @@ export function ProjectPage({
   const prefersReducedMotion = usePrefersReducedMotion();
   const headerRef = useRef<HTMLDivElement>(null);
   const titleRef = useRef<HTMLDivElement>(null);
+  /** Anything has scrolled under the header: it frosts over, so nothing shows through it. */
+  const [isScrolled, setIsScrolled] = useState(false);
+  /** The big title has gone under it: the header names the project itself. */
   const [isCompact, setIsCompact] = useState(false);
   /** The section being read: the last one whose top the reading line has passed (the first, before any). */
   const [currentSection, setCurrentSection] = useState(0);
 
-  // Each scroll: the header compacts once the big title is under it, names the section being read,
-  // and each section's strip segment fills as the reading line passes through it (written
-  // directly, no re-render).
+  // Each scroll: the header frosts once anything is under it and compacts once the big title is,
+  // names the section being read, and each section's strip segment fills as the reading line
+  // passes through it (written directly, no re-render).
   useEffect(() => {
     const scroller = scrollerRef.current;
     if (scroller === null) return;
@@ -64,6 +67,7 @@ export function ProjectPage({
     function update() {
       const header = headerRef.current;
       const title = titleRef.current;
+      setIsScrolled(page.scrollTop > 0);
       if (header !== null && title !== null) {
         setIsCompact(
           page.scrollTop >
@@ -143,9 +147,11 @@ export function ProjectPage({
       <div
         ref={headerRef}
         className={cn(
-          "sticky top-0 z-10 flex flex-col gap-xs px-m pb-xs pt-m transition-colors duration-300 md:px-l",
-          isCompact &&
-            "bg-background-default/70 backdrop-blur-large backdrop-saturate-150",
+          // The top of the project's header band (its stronger colour; a palette's page colour), frosted
+          // once anything is under it.
+          "sticky top-0 z-10 flex flex-col gap-xs bg-background-tone-strong px-m pb-xs pt-m transition-colors duration-300 in-data-palette:bg-background-tone-surface md:px-l",
+          isScrolled &&
+            "bg-background-tone-strong/70 backdrop-blur-large backdrop-saturate-150 in-data-palette:bg-background-tone-surface/70",
         )}
       >
         <div className="flex items-center gap-m">
@@ -196,7 +202,11 @@ export function ProjectPage({
       </div>
 
       <div className="flex flex-col gap-xl pb-xl">
-        <div ref={titleRef} className="flex flex-col gap-m px-m pt-l md:px-l">
+        {/* The rest of the header band: the title, tags and summary on the project's stronger colour. */}
+        <div
+          ref={titleRef}
+          className="flex flex-col gap-m bg-background-tone-strong px-m pb-l pt-l in-data-palette:bg-background-tone-surface md:px-l"
+        >
           <Heading
             ref={headingRef}
             level="h2"
@@ -205,10 +215,15 @@ export function ProjectPage({
           >
             {project.title}
           </Heading>
-          <ul aria-label="Tags" className="flex flex-wrap gap-xs">
+          <ul aria-label="Tags" className="flex flex-wrap gap-s">
             {project.tags.map((tag) => (
               <li key={tag}>
-                <Badge size="sm">{tag}</Badge>
+                <Badge
+                  size="sm"
+                  className="px-s py-xs font-semibold in-data-palette:bg-foreground-tone in-data-palette:text-background-tone-surface"
+                >
+                  {tag}
+                </Badge>
               </li>
             ))}
           </ul>
@@ -216,16 +231,12 @@ export function ProjectPage({
             {project.summary}
           </BodyText>
         </div>
-        <ImagePlaceholder
-          color={project.color}
-          className="aspect-4/3 md:aspect-21/9"
-        />
+        <ImagePlaceholder className="aspect-4/3 md:aspect-21/9" />
         {project.sections.map((section, index) => (
           <SectionSpread
             key={section.title}
             id={sectionId(project.id, index)}
             section={section}
-            color={project.color}
             isMirrored={index % 2 === 1}
             hasBleed={index % 2 === 0}
           />
@@ -325,7 +336,7 @@ function ProgressStrip({
               <span className="relative h-xs overflow-hidden rounded-round bg-background-secondary">
                 <span
                   data-strip-fill=""
-                  className="absolute inset-0 origin-left bg-foreground-default"
+                  className="absolute inset-0 origin-left bg-foreground-tone"
                   style={{ scale: "0 1" }}
                 />
               </span>
@@ -345,7 +356,6 @@ function ProgressStrip({
 interface SectionSpreadProps {
   id: string;
   section: Project["sections"][number];
-  color: string;
   /** Puts the image on the right, so spreads alternate. */
   isMirrored: boolean;
   /** Follows the spread with an image running edge to edge. */
@@ -356,7 +366,6 @@ interface SectionSpreadProps {
 function SectionSpread({
   id,
   section,
-  color,
   isMirrored,
   hasBleed,
 }: SectionSpreadProps) {
@@ -370,14 +379,13 @@ function SectionSpread({
     >
       <div className="grid items-center gap-l px-m md:grid-cols-12 md:px-l">
         <ImagePlaceholder
-          color={color}
           className={cn(
             "aspect-4/3 rounded-xl md:col-span-7",
             isMirrored && "md:order-last",
           )}
         />
         <div className="flex flex-col gap-s md:col-span-5">
-          <Heading level="h3" id={headingId}>
+          <Heading level="h3" id={headingId} className="text-foreground-tone">
             {section.title}
           </Heading>
           <BodyText className="text-foreground-secondary">
@@ -385,28 +393,18 @@ function SectionSpread({
           </BodyText>
         </div>
       </div>
-      {hasBleed && <ImagePlaceholder color={color} className="aspect-21/9" />}
+      {hasBleed && <ImagePlaceholder className="aspect-21/9" />}
     </section>
   );
 }
 
-interface ImagePlaceholderProps {
-  color: string;
-  className: string;
-}
-
-/** Where an image will go: a block washed in the project's colour, a shade deeper than the page. */
-function ImagePlaceholder({ color, className }: ImagePlaceholderProps) {
+/** Where an image will go: a block in the project's stronger colour, as its header band is. */
+function ImagePlaceholder({ className }: { className: string }) {
   return (
     <div
       aria-hidden="true"
-      className={cn("relative overflow-hidden", className)}
-    >
-      <div
-        className="absolute inset-0 opacity-25"
-        style={{ backgroundColor: color }}
-      />
-    </div>
+      className={cn("bg-background-tone-strong", className)}
+    />
   );
 }
 
@@ -469,7 +467,7 @@ function EndLink({ project, direction }: EndLinkProps) {
           switchProject(project.id);
         }}
       >
-        <Helper className="text-foreground-secondary">
+        <Helper className="text-foreground-secondary in-data-palette:text-foreground-tone">
           {STEP_LABEL[direction]}
         </Helper>
         <span className="font-display text-heading-md font-semibold">
