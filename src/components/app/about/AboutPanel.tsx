@@ -23,6 +23,7 @@ import {
   PLACEHOLDER_PHOTOS,
 } from "./Collage";
 import type { Experience } from "./experience";
+import { FallingMapleLeaves } from "./MapleLeaves";
 import type { VideoSections } from "./videos";
 import { VideosSection } from "./VideosSection";
 
@@ -139,6 +140,7 @@ export function AboutPanel({
           : { visibility: "hidden", transform: "translateX(100%)" }
       }
     >
+      <FallingMapleLeaves isShown={tonePlace === "canada"} />
       {/* Over where the globe sits in the story (it's in the click-through canvas), so it can be
           turned here too; above the slides. Mirrors GlobeStage's About layout. */}
       <div

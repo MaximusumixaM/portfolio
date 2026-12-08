@@ -134,6 +134,28 @@
     }
   }
 
+  /* Motion: a leaf falling (the fall, straight down past the screen; inside it, the sway, drifting
+     `--sway` either side and tipping `--tilt`). Durations and delays are set per leaf. */
+  --animate-leaf-fall: leaf-fall 20s linear infinite;
+  @keyframes leaf-fall {
+    from {
+      transform: translateY(-25vh);
+    }
+    to {
+      transform: translateY(110vh);
+    }
+  }
+  --animate-leaf-sway: leaf-sway 4s ease-in-out infinite alternate;
+  @keyframes leaf-sway {
+    from {
+      transform: translateX(calc(var(--sway) * -1))
+        rotate(calc(var(--tilt) * -1));
+    }
+    to {
+      transform: translateX(var(--sway)) rotate(var(--tilt));
+    }
+  }
+
   /* Spacing */
   --spacing-xxs: 0.125rem; /* 2px */
   --spacing-xs: 0.25rem; /* 4px */
