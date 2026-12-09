@@ -24,6 +24,7 @@ import {
 } from "./Collage";
 import type { Experience } from "./experience";
 import { FallingMapleLeaves } from "./MapleLeaves";
+import { PlaceEmblem } from "./PlaceEmblem";
 import type { VideoSections } from "./videos";
 import { VideosSection } from "./VideosSection";
 
@@ -324,6 +325,7 @@ function ChapterItem({
           )}
         >
           {chapter.place.label}
+          <PlaceEmblem place={chapter.theme} isFilled={isExpanded} />
         </Button>
       </Heading>
       {/* Opens and closes by animating the row height (0fr ↔ 1fr), so it slides rather than jumps. */}
