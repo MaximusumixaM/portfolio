@@ -211,7 +211,7 @@ export function AboutPanel({
                 <div className="h-[55vh] md:h-auto" />
                 {/* Padded the same top and bottom, so the places centre on the globe's middle line. */}
                 <div className="flex flex-col justify-center px-m pb-xl md:px-l md:py-[calc(2*var(--spacing-xl))]">
-                  <ul className="flex max-w-prose flex-col gap-m">
+                  <ul className="flex max-w-prose flex-col gap-m text-halo">
                     {chapters.map((chapter, index) => (
                       <ChapterItem
                         key={chapter.id}

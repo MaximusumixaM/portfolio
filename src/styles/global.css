@@ -287,6 +287,14 @@ body {
   }
 }
 
+/* A soft halo in the page's colour behind each letter, so text reads over a place's background. */
+@utility text-halo {
+  text-shadow:
+    0 0 2px var(--color-background-tone-surface),
+    0 0 4px var(--color-background-tone-surface),
+    0 0 8px var(--color-background-tone-surface);
+}
+
 .visually-hidden {
   position: absolute;
   width: 1px;
