@@ -11,7 +11,7 @@ import { Button } from "@/components/peduncle/Button";
 /** The cue clears out as soon as the intro is under way (within ~12vh of scroll). */
 const CUE_FADE_RATE = 8.6;
 
-/** The words that take turns before "designer". Placeholders after the first, for Max to fill in. */
+/** The words that take turns before "designer". */
 const TERMS: readonly [string, ...string[]] = [
   "user experience",
   "lorem",

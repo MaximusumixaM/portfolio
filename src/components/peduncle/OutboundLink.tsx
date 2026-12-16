@@ -1,6 +1,6 @@
 import { cn } from "@/components/lib/utils";
 
-// Lucide's arrow-up-right and external-link, drawn by hand (same paths) so their parts can move.
+// Separate paths so each part can move on its own.
 const ARROW_PATHS = ["M7 7h10v10", "M7 17 17 7"];
 const EXTERNAL_ARROW_PATHS = ["M15 3h6v6", "M10 14 21 3"];
 const EXTERNAL_BOX_PATH =

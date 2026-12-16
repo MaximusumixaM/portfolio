@@ -351,10 +351,7 @@ interface ExperienceSectionProps {
   experience: Experience;
 }
 
-/**
- * The CV side, centred on the screen in two columns: where Max has worked on the left; what he's
- * good at, then what he's been recognised for, on the right.
- */
+/** The CV side, centred in two columns: work on the left; skills, then awards, on the right. */
 function ExperienceSection({ experience }: ExperienceSectionProps) {
   return (
     <div className="mx-auto grid w-full max-w-5xl gap-xl md:grid-cols-2">
