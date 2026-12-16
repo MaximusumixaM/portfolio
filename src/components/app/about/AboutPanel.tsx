@@ -23,8 +23,10 @@ import {
   PLACEHOLDER_PHOTOS,
 } from "./Collage";
 import type { Experience } from "./experience";
+import { GermanyScene } from "./GermanyScene";
 import { FallingMapleLeaves } from "./MapleLeaves";
 import { PlaceEmblem } from "./PlaceEmblem";
+import { SwedenScene } from "./SwedenScene";
 import type { VideoSections } from "./videos";
 import { VideosSection } from "./VideosSection";
 
@@ -142,6 +144,8 @@ export function AboutPanel({
       }
     >
       <FallingMapleLeaves isShown={tonePlace === "canada"} />
+      <SwedenScene isShown={tonePlace === "sweden"} />
+      <GermanyScene isShown={tonePlace === "germany"} />
       {/* Over where the globe sits in the story (it's in the click-through canvas), so it can be
           turned here too; above the slides. Mirrors GlobeStage's About layout. */}
       <div

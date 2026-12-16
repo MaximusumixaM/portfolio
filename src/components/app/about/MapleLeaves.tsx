@@ -2,7 +2,7 @@ import { BrailleArt, brailleDots, type BrailleDots } from "./BrailleArt";
 
 import { cn } from "@/components/lib/utils";
 
-// Maple leaves in braille text art (from emojicombos.com), drawn in Canada's red.
+// Maple leaves in braille text art, drawn in Canada's red.
 
 /** A small leaf with a curling stem; one of the two that fall. */
 const SMALL_LEAF = [

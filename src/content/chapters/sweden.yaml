@@ -1,15 +1,14 @@
 order: 2
-# Placeholder until Q6.1 picks the place.
 place:
-  label: Stockholm, Stockholm County, Sweden
-  lat: 59.3293
-  lng: 18.0686
+  label: Ljugarn, Gotland, Sweden
+  lat: 57.3167
+  lng: 18.7
 # Shares Germany's view: Sweden reads the right way up from there, and the two neighbours need no
 # turn between them.
 focus:
   lat: 48.7999
   lng: 9.7981
 countryCode: SWE
-regionCode: SE-AB
+regionCode: SE-I
 theme: sweden
 text: Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
