@@ -23,7 +23,15 @@ const DOT_OFFSETS = [
   [1, 3],
 ] as const;
 
-export function brailleDots(art: string): BrailleDots {
+interface BrailleDotsOptions {
+  /** Raise the spots the art leaves out inside a shape (on unless the gaps are meant). */
+  shouldFillHoles?: boolean;
+}
+
+export function brailleDots(
+  art: string,
+  { shouldFillHoles = true }: BrailleDotsOptions = {},
+): BrailleDots {
   const lines = art.split("\n").map((line) => Array.from(line));
   const points = lines.flatMap((characters, row) =>
     characters.flatMap((character, column) => {
@@ -38,7 +46,11 @@ export function brailleDots(art: string): BrailleDots {
   );
   const columns = Math.max(...lines.map((characters) => characters.length)) * 2;
   const rows = lines.length * 4;
-  return { columns, rows, points: [...points, ...findHoles(points)] };
+  return {
+    columns,
+    rows,
+    points: shouldFillHoles ? [...points, ...findHoles(points)] : points,
+  };
 }
 
 /** An empty spot with at least this many of its eight neighbours raised is a hole in the art. */

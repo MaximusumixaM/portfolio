@@ -15,6 +15,7 @@ import {
   useShownChapter,
   type AboutSection,
 } from "./aboutView";
+import { BostonScene } from "./BostonScene";
 import type { Chapter, Chapters } from "./chapter";
 import {
   Collage,
@@ -146,6 +147,7 @@ export function AboutPanel({
       <FallingMapleLeaves isShown={tonePlace === "canada"} />
       <SwedenScene isShown={tonePlace === "sweden"} />
       <GermanyScene isShown={tonePlace === "germany"} />
+      <BostonScene isShown={tonePlace === "boston"} />
       {/* Over where the globe sits in the story (it's in the click-through canvas), so it can be
           turned here too; above the slides. Mirrors GlobeStage's About layout. */}
       <div

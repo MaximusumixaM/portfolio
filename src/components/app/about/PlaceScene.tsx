@@ -6,9 +6,9 @@ import { cn } from "@/components/lib/utils";
 /** A dot's radius, as a share of its grid's spacing (as in `BrailleArt`). */
 export const DOT_RADIUS = 0.3;
 
-/** Adds a round dot to the current path. */
+/** Adds a round dot to a path (a context's current one, or a `Path2D`). */
 export function addDot(
-  context: CanvasRenderingContext2D,
+  context: CanvasPath,
   x: number,
   y: number,
   radius: number,
