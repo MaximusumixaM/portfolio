@@ -16,6 +16,7 @@ import {
   type AboutSection,
 } from "./aboutView";
 import { BostonScene } from "./BostonScene";
+import { CanadaGround } from "./CanadaGround";
 import type { Chapter, Chapters } from "./chapter";
 import {
   Collage,
@@ -27,6 +28,7 @@ import type { Experience } from "./experience";
 import { GermanyScene } from "./GermanyScene";
 import { FallingMapleLeaves } from "./MapleLeaves";
 import { PlaceEmblem } from "./PlaceEmblem";
+import { SwedenGround } from "./SwedenGround";
 import { SwedenScene } from "./SwedenScene";
 import type { VideoSections } from "./videos";
 import { VideosSection } from "./VideosSection";
@@ -145,7 +147,9 @@ export function AboutPanel({
       }
     >
       <FallingMapleLeaves isShown={tonePlace === "canada"} />
+      <CanadaGround isShown={tonePlace === "canada"} />
       <SwedenScene isShown={tonePlace === "sweden"} />
+      <SwedenGround isShown={tonePlace === "sweden"} />
       <GermanyScene isShown={tonePlace === "germany"} />
       <BostonScene isShown={tonePlace === "boston"} />
       {/* Over where the globe sits in the story (it's in the click-through canvas), so it can be

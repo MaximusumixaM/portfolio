@@ -1,4 +1,5 @@
 import { brailleDots, type BrailleDots } from "./BrailleArt";
+import { groundHeight } from "./pixelSprites";
 import {
   addDot,
   DOT_RADIUS,
@@ -360,9 +361,8 @@ const PITCH = { roomy: 3, tight: 2 } as const;
 /** The room the map needs for the roomy spacing, in CSS px. */
 const ROOMY = { width: 640, height: 520 } as const;
 
-/** Kept clear: the header at the top, and the ground along the bottom (at least, or as a share). */
+/** Kept clear at the top for the header (the ground band at the bottom is kept for the cast). */
 const HEADER_PX = 100;
-const GROUND = { px: 96, share: 0.14 } as const;
 /** In dots: the edge margin, the gap between a stop and the trail under it, and around each stop. */
 const MARGIN = 6;
 const STAND_GAP = 2;
@@ -686,7 +686,7 @@ function nearestAt(route: readonly RoutePoint[], [x, y]: Point): number {
  */
 function openRoom(width: number, height: number): Area {
   const top = HEADER_PX;
-  const bottom = height - Math.max(GROUND.px, height * GROUND.share);
+  const bottom = height - groundHeight(height);
   const isStacked = width < STACKED_PX;
   const shape = isStacked ? GLOBE.stacked : GLOBE.wide;
   const radius = Math.min(height * shape.ofHeight, width * shape.ofWidth);
